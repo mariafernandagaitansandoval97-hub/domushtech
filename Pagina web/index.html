@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domush Tech - Innovación y Tecnología</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #000;
+      color: #f5f5f5;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 10px;
+      background-color: #111;
+      border-bottom: 2px solid #b8860b;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      background: linear-gradient(90deg, #ffd700, #b8860b, #fff2a8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    nav {
+      background-color: #0d0d0d;
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: #ffd700;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff2a8;
+    }
+
+    .hero {
+      background: url('https://images.unsplash.com/photo-1518770660439-4636190af475') no-repeat center/cover;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      text-shadow: 2px 2px 6px black;
+      border-bottom: 2px solid #b8860b;
+    }
+
+    .hero h2 {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 2.3em;
+      border: 1px solid #b8860b;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2 {
+      color: #ffd700;
+      margin-bottom: 20px;
+      font-size: 2em;
+      border-bottom: 2px solid #b8860b;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: #111;
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #b8860b;
+      box-shadow: 0 0 10px rgba(184,134,11,0.3);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(255,215,0,0.6);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #b8860b;
+    }
+
+    .btn {
+      background-color: #b8860b;
+      border: none;
+      color: black;
+      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #ffd700;
+    }
+
+    footer {
+      background-color: #0d0d0d;
+      text-align: center;
+      padding: 25px;
+      border-top: 2px solid #b8860b;
+      color: #ccc;
+      margin-top: 50px;
+    }
+
+    footer a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background-color: #111;
+      border: 2px solid #b8860b;
+      border-radius: 12px;
+      padding: 25px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      color: #f5f5f5;
+      box-shadow: 0 0 25px rgba(255,215,0,0.4);
+      position: relative;
+    }
+
+    .modal-content img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #b8860b;
+    }
+
+    .close {
+      color: #ffd700;
+      font-size: 24px;
+      font-weight: bold;
+      position: absolute;
+      top: 10px;
+      right: 20px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: white;
+    }
+
+    .precio {
+      color: #ffd700;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Domush Tech</h1>
+    <p>Tu universo de innovación y tecnología</p>
+  </header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#productos">Productos</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="hero" id="inicio">
+    <h2>La tecnología que transforma tu mundo</h2>
+  </div>
+
+  <section id="productos">
+    <h2>Productos destacados</h2>
+    <div class="productos">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8" alt="Laptop Ultra X">
+        <h3 style="color:#ffd700;">Laptop Ultra X</h3>
+        <button class="btn" onclick="abrirModal('Laptop Ultra X', 'La Laptop Ultra X ofrece un rendimiento extremo con procesador Intel i9, 32GB de RAM y SSD de 1TB.', '$4.200.000', 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8')">Ver más</button>
+      </div>
+      <div class="card">
+        <img src="https://carulla.vtexassets.com/arquivos/ids/17534442/audifonos-inalambricos-para-iphone-airpods-pro-3-generacion.jpg?v=638616720659630000" alt="Audífonos Domush Pro">
+        <h3 style="color:#ffd700;">Audífonos Domush Pro</h3>
+        <button class="btn" onclick="abrirModal('Audífonos Domush Pro', 'Cancelación de ruido activa, 40 horas de batería y conexión inalámbrica de última generación.', '$750.000', 'https://carulla.vtexassets.com/arquivos/ids/17534442/audifonos-inalambricos-para-iphone-airpods-pro-3-generacion.jpg?v=638616720659630000')">Ver más</button>
+      </div>
+      <div class="card">
+        <img src="https://www.apple.com/newsroom/images/product/iphone/geo/apple_iphone-12_2-up_geo_10132020_inline.jpg.large.jpg" alt="Smartphone Z Max">
+        <h3 style="color:#ffd700;">Smartphone Z Max</h3>
+        <button class="btn" onclick="abrirModal('Smartphone Z Max', 'Cámara de 108 MP, batería de 6000 mAh y pantalla AMOLED de 120Hz.', '$3.500.000', 'https://www.apple.com/newsroom/images/product/iphone/geo/apple_iphone-12_2-up_geo_10132020_inline.jpg.large.jpg')">Ver más</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="modalProducto" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">&times;</span>
+      <img id="imagenProducto" src="" alt="Imagen del producto">
+      <h3 id="tituloProducto" style="color:#ffd700;"></h3>
+      <p id="descripcionProducto"></p>
+      <p id="precioProducto" class="precio"></p>
+    </div>
+  </div>
+
+  <section id="servicios">
+    <h2>Servicios Técnicos</h2>
+    <p>Ofrecemos reparación, mantenimiento y diagnóstico de equipos tecnológicos.</p>
+    <p>📦 Entrega en máximo <strong style="color:#ffd700;">8 días hábiles</strong>.</p>
+    <p>⚙️ Servicios gestionados directamente por la empresa.</p>
+  </section>
+
+  <section id="contacto">
+    <h2>Contáctanos</h2>
+    <p>📍 Bogotá, Colombia</p>
+    <p>📧 contacto@domushtech.com</p>
+    <p>📞 +57 310 555 7890</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Domush Tech | <a href="#inicio">Volver arriba</a></p>
+  </footer>
+
+  <script>
+    function abrirModal(titulo, descripcion, precio, imagen) {
+      document.getElementById("tituloProducto").innerText = titulo;
+      document.getElementById("descripcionProducto").innerText = descripcion;
+      document.getElementById("precioProducto").innerText = "Precio: " + precio;
+      document.getElementById("imagenProducto").src = imagen;
+      document.getElementById("modalProducto").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modalProducto").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      if (event.target == document.getElementById("modalProducto")) {
+        cerrarModal();
+      }
+    }
+  </script>
+<a href="https://fernandagaitan.github.io/domushtech" target="_blank" style="color:#fff2a8;">
+  fernandagaitan.github.io/domushtech
+</a>
+
+</body>
+</html>
+
+
+
+
+
+
